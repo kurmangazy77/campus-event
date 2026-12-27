@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusEvent — Студенттік іс-шаралар афишасы</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#173b63;--blue:#2879bd;--line:#e2eaf1;--muted:#718195;--bg:#f4f8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:#1d3045}
+.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px)}
+.brand{text-decoration:none;font-size:20px;font-weight:900;color:var(--navy)}.brand span:last-child{color:#438bc4}.mark{display:inline-grid;place-items:center;background:var(--navy);color:#fff;width:32px;height:32px;border-radius:10px;margin-right:8px}.topnote{font-size:11px;color:var(--muted)}
+.wrap{max-width:1160px;margin:auto;padding:45px 22px 25px}.hero{text-align:center;margin:0 auto 30px;max-width:690px}.eyebrow{font-size:10px;letter-spacing:1.7px;color:#438bc4;font-weight:800}
+h1{font-size:clamp(34px,5vw,50px);letter-spacing:-2px;color:var(--navy);margin:14px 0 10px}h1 span{color:#438bc4}.hero p{font-size:13px;color:var(--muted);line-height:1.7}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:0 10px 28px #173b630a}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.heading>div{display:flex;align-items:center;gap:10px}.heading small{background:#eaf4fc;color:#2879bd;padding:7px 9px;border-radius:7px;font-weight:800}.heading h2{font-size:17px;margin:0;color:var(--navy)}.heading>span{font-size:10px;color:#8996a5}
+label{display:block;font-size:11px;font-weight:700;margin:14px 0 6px;color:#344e68}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dce5ed;border-radius:8px;font:inherit;font-size:11px;color:#233b53;background:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#75bdeb;box-shadow:0 0 0 3px #75bdeb25}textarea{resize:vertical;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions,.preview-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}button{border:0;border-radius:8px;padding:11px 13px;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.primary{background:#173b63;color:white}.secondary{background:#eaf4fc;color:#173b63}.light{background:#f1f4f7;color:#68788a}.privacy,.hint{font-size:10px;color:#8996a5;line-height:1.6}.hint{margin:-8px 0 15px}
+.poster{position:relative;overflow:hidden;min-height:440px;border-radius:14px;padding:23px;color:white;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#34245e,#7653b6 58%,#bb8de0)}
+.poster.blue{background:linear-gradient(145deg,#12365d,#2879bd 58%,#75bdeb)}.poster.orange{background:linear-gradient(145deg,#753b20,#d36a36 58%,#f3b35d)}.poster.green{background:linear-gradient(145deg,#164c46,#258a78 58%,#8ac9a9)}
+.poster-top,.poster-bottom{display:flex;justify-content:space-between;gap:12px;font-size:8px;font-weight:800;letter-spacing:1px;position:relative;z-index:1}.poster-main{position:relative;z-index:1;padding:35px 0}.poster-kicker{font-size:9px;letter-spacing:2px;font-weight:800;opacity:.8}.poster h3{font-size:clamp(30px,4vw,43px);line-height:1.05;letter-spacing:-1.5px;margin:13px 0;overflow-wrap:anywhere}.poster-main p{font-size:11px;line-height:1.6;max-width:340px;opacity:.9}.poster-details{display:grid;grid-template-columns:1fr 1fr;gap:13px;border-top:1px solid #ffffff66;border-bottom:1px solid #ffffff66;padding:17px 0;position:relative;z-index:1}.poster-details div:last-child{grid-column:span 2}.poster-details small{display:block;font-size:8px;letter-spacing:1.3px;opacity:.7;margin-bottom:6px}.poster-details strong{font-size:12px;overflow-wrap:anywhere}.poster-bottom{margin-top:18px;letter-spacing:.2px}.decoration{position:absolute;font-size:220px;right:-25px;top:80px;opacity:.1;transform:rotate(18deg)}
+.message{font-size:10px;color:#17865b;min-height:15px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.features div{background:#fff;border:1px solid var(--line);padding:15px;border-radius:11px}.features b,.features span{display:block}.features b{font-size:10px;color:var(--navy)}.features span{font-size:9px;color:var(--muted);margin-top:5px}
+footer{text-align:center;padding:20px;color:#8996a5;font-size:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.wrap{padding:35px 15px 20px}.poster{min-height:400px}}
+@media(max-width:480px){.topnote{font-size:9px}.two{grid-template-columns:1fr;gap:0}.features{grid-template-columns:1fr}.actions .primary{width:100%}.panel{padding:18px}.poster{padding:18px;min-height:390px}}
+@media print{body{background:#fff}.topbar,.hero,.form-panel,.preview-panel>.heading,.hint,.preview-actions,.message,.features,footer{display:none!important}.wrap{padding:0}.layout{display:block}.preview-panel{border:0;box-shadow:none;padding:0}.poster{width:100%;min-height:95vh;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+button:disabled{opacity:.65;cursor:wait}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="mark">✦</span> Campus<span>Event</span></a>
+  <span class="topnote">Университет өмірі · Іс-шаралар</span>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">СТУДЕНТТІК ШЫҒАРМАШЫЛЫҚ ЖӘНЕ БЕЛСЕНДІЛІК</div>
+    <h1>Іс-шараңды <span>жарияла!</span></h1>
+    <p>Іс-шара туралы ақпаратты енгізіп, студенттерге арналған әдемі афиша құрастыр.</p>
+  </section>
+
+  <section class="layout">
+    <form id="eventForm" class="panel">
+      <div class="heading"><div><small>01</small><h2>Іс-шара мәліметтері</h2></div><span>* Міндетті</span></div>
+      <label for="eventName">Іс-шара атауы *</label>
+      <input id="eventName" required placeholder="Мысалы: Freshman Party">
+      <div class="two">
+        <div><label for="category">Санаты *</label>
+          <select id="category" required>
+            <option value="">Санатты таңдаңыз</option>
+            <option>Концерт</option><option>Спорттық жарыс</option><option>Тренинг</option>
+            <option>Кездесу</option><option>Көрме</option><option>Клуб отырысы</option><option>Басқа</option>
+          </select>
+        </div>
+        <div><label for="organizer">Ұйымдастырушы</label><input id="organizer" placeholder="Мысалы: Студенттік парламент"></div>
+      </div>
+      <div class="two">
+        <div><label for="date">Күні *</label><input id="date" type="date" required></div>
+        <div><label for="time">Уақыты *</label><input id="time" type="time" required></div>
+      </div>
+      <label for="place">Өтетін орны *</label>
+      <input id="place" required placeholder="Мысалы: Университеттің акт залы">
+      <label for="description">Қысқаша сипаттама</label>
+      <textarea id="description" rows="3" placeholder="Қатысушыларды не күтеді? Бағдарлама, қызықты мәлімет..."></textarea>
+      <label for="contact">Байланыс ақпараты</label>
+      <input id="contact" placeholder="Instagram: @student_club немесе телефон">
+      <label for="theme">Афиша түсі</label>
+      <select id="theme"><option value="violet">Күлгін</option><option value="blue">Көк</option><option value="orange">Қызғылт сары</option><option value="green">Жасыл</option></select>
+      <div class="actions">
+        <button class="primary" type="submit">✦ Афиша құрастыру</button>
+        <button class="secondary" type="button" id="sample">Мысал толтыру</button>
+        <button class="light" type="reset">Тазарту</button>
+      </div>
+      <p class="privacy">Енгізілген ақпарат осы браузерде өңделеді.</p>
+    </form>
+
+    <section class="panel preview-panel">
+      <div class="heading"><div><small>02</small><h2>Афиша көрінісі</h2></div><span id="state">Күтілуде</span></div>
+      <p class="hint">Мәліметтерді толтырып, «Афиша құрастыру» батырмасын басыңыз.</p>
+      <article id="poster" class="poster violet">
+        <div class="poster-top"><span id="pCategory">СТУДЕНТТІК ІС-ШАРА</span><span>✦ CAMPUS EVENT</span></div>
+        <div class="poster-main">
+          <div class="poster-kicker">СЕНІ КҮТЕМІЗ!</div>
+          <h3 id="pName">Іс-шара атауы</h3>
+          <p id="pDescription">Мұнда іс-шараның қысқаша сипаттамасы көрсетіледі.</p>
+        </div>
+        <div class="poster-details">
+          <div><small>КҮНІ</small><strong id="pDate">—</strong></div>
+          <div><small>УАҚЫТЫ</small><strong id="pTime">—</strong></div>
+          <div><small>ӨТЕТІН ОРНЫ</small><strong id="pPlace">—</strong></div>
+        </div>
+        <div class="poster-bottom"><span id="pOrganizer">Ұйымдастырушы</span><span id="pContact">Қосымша ақпарат</span></div>
+        <div class="decoration">✦</div>
+      </article>
+      <div class="preview-actions">
+        <button class="primary" id="printBtn" type="button">PDF ретінде жүктеу</button>
+        <button class="secondary" id="copyBtn" type="button">Мәліметтерді көшіру</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+  </section>
+  <section class="features">
+    <div><b>01 · Ақпарат</b><span>Іс-шараның негізгі деректері</span></div>
+    <div><b>02 · Дизайн</b><span>Түс таңдау және афиша көрінісі</span></div>
+    <div><b>03 · Нәтиже</b><span>Басып шығару немесе PDF сақтау</span></div>
+  </section>
+</main>
+<footer>CampusEvent · «Студенттік іс-шаралар афишасы» оқу жобасы · 2026</footer>
+<script>
+const form=document.getElementById("eventForm");
+const get=id=>document.getElementById(id).value.trim();
+const el=id=>document.getElementById(id);
+const state=el("state"),message=el("message"),poster=el("poster");
+function showPoster(){
+  const required=["eventName","category","date","time","place"];
+  if(required.some(id=>!get(id))){alert("Жұлдызшамен белгіленген барлық міндетті өрістерді толтырыңыз.");return false;}
+  el("pName").textContent=get("eventName");
+  el("pCategory").textContent=get("category").toUpperCase();
+  el("pDate").textContent=new Date(get("date")+"T00:00:00").toLocaleDateString("kk-KZ",{day:"numeric",month:"long",year:"numeric"});
+  el("pTime").textContent=get("time");
+  el("pPlace").textContent=get("place");
+  el("pDescription").textContent=get("description")||"Кел де, студенттік өмірдің қызықты сәттеріне қосыл!";
+  el("pOrganizer").textContent=get("organizer")||"Студенттік іс-шара";
+  el("pContact").textContent=get("contact")||"Қатысуға шақырамыз";
+  poster.className="poster "+get("theme");
+  state.textContent="Афиша дайын";state.classList.add("ready");
+  message.textContent="✓ Афиша сәтті құрастырылды.";
+  return true;
+}
+form.addEventListener("submit",e=>{e.preventDefault();showPoster();});
+document.getElementById("sample").addEventListener("click",()=>{
+  el("eventName").value="FRESHMAN PARTY";
+  el("category").value="Кездесу";
+  el("organizer").value="Студенттік парламент";
+  el("date").value="2027-02-20";el("time").value="18:00";
+  el("place").value="Университеттің акт залы";
+  el("description").value="Жаңа достар, музыка, ойындар және көтеріңкі көңіл-күй кеші!";
+  el("contact").value="Instagram: @student_club";
+  el("theme").value="violet";showPoster();
+});
+form.addEventListener("reset",()=>{
+  setTimeout(()=>{
+    el("pName").textContent="Іс-шара атауы";el("pCategory").textContent="СТУДЕНТТІК ІС-ШАРА";
+    el("pDate").textContent="—";el("pTime").textContent="—";el("pPlace").textContent="—";
+    el("pDescription").textContent="Мұнда іс-шараның қысқаша сипаттамасы көрсетіледі.";
+    el("pOrganizer").textContent="Ұйымдастырушы";el("pContact").textContent="Қосымша ақпарат";
+    poster.className="poster violet";state.textContent="Күтілуде";state.classList.remove("ready");message.textContent="";
+  },0);
+});
+async function loadHtml2Pdf(){
+  if(window.html2pdf) return window.html2pdf;
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+    script.onload=()=>window.html2pdf?resolve(window.html2pdf):reject(new Error("PDF кітапханасы жүктелмеді"));
+    script.onerror=()=>reject(new Error("Интернеттен PDF кітапханасын жүктеу мүмкін болмады"));
+    document.head.appendChild(script);
+  });
+}
+document.getElementById("printBtn").addEventListener("click",async()=>{
+  if(!showPoster()) return;
+  const button=document.getElementById("printBtn");
+  const originalText=button.textContent;
+  button.disabled=true;
+  button.textContent="PDF дайындалуда...";
+  message.textContent="Афиша PDF файлына айналдырылып жатыр. Бірнеше секунд күтіңіз.";
+  try{
+    const html2pdf=await loadHtml2Pdf();
+    const safeName=(get("eventName")||"CampusEvent").replace(/[\\/:*?"<>|]/g,"_");
+    await html2pdf().set({
+      margin:[10,10,10,10],
+      filename:safeName+"_афиша.pdf",
+      image:{type:"jpeg",quality:0.98},
+      html2canvas:{scale:2,useCORS:true,backgroundColor:null,scrollY:0},
+      jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+    }).from(poster).save();
+    message.textContent="✓ PDF файлы жүктелді. Телефоныңыздың Downloads бумасынан таба аласыз.";
+  }catch(error){
+    message.textContent="PDF жасау мүмкін болмады. Интернетті тексеріп, файлды Chrome браузерінде қайта ашыңыз.";
+  }finally{
+    button.disabled=false;
+    button.textContent=originalText;
+  }
+});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  if(!get("eventName")){message.textContent="Алдымен афиша құрастырыңыз.";return;}
+  const text=`${get("eventName")}\nСанаты: ${get("category")}\nКүні: ${get("date")}\nУақыты: ${get("time")}\nӨтетін орны: ${get("place")}\n${get("description")}\nҰйымдастырушы: ${get("organizer")}\nБайланыс: ${get("contact")}`;
+  try{await navigator.clipboard.writeText(text);message.textContent="✓ Іс-шара мәліметтері көшірілді.";}
+  catch(e){message.textContent="Көшіру мүмкін болмады. Мәліметтерді қолмен белгілеңіз.";}
+});
+
+</script>
+</body>
+</html>
